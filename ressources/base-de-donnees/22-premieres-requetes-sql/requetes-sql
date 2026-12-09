@@ -1,0 +1,23 @@
+Afficher toutes les colonnes de tous les joueurs : SELECT \* FROM `joueur`;
+Afficher uniquement le pseudo et le poste de tous les joueurs :
+SELECT pseudo, poste FROM `joueur`
+Afficher toutes les équipes, triées par annee_creation croissante :
+SELECT nom, annee_creation FROM `equipe` ORDER BY annee_creation
+Afficher tous les joueurs, triés par score_saison décroissant:
+SELECT nom, prenom, score_saison FROM `joueur` ORDER BY score_saison DESC ;
+Afficher les joueurs dont le poste vaut Duelliste:
+SELECT nom, prenom, poste FROM `joueur` WHERE poste ='Duelliste' ;
+Afficher les joueurs dont le score_saison dépasse 4000:
+SELECT nom, prenom, score_saison FROM `joueur` WHERE score_saison > 4000 ;
+Afficher les équipes dont le pays vaut France:
+SELECT nom, pays FROM `equipe` WHERE pays ='France';
+Afficher les joueurs dont le pseudo commence par la lettre F:
+SELECT pseudo FROM `joueur` WHERE pseudo LIKE 'F%'
+Afficher les joueurs dont le pseudo contient la sous-chaîne or:
+SELECT pseudo FROM `joueur` WHERE pseudo LIKE '%or%'
+Afficher les joueurs de l’équipe dont id_equipe vaut 2, triés par score_saison décroissant:
+SELECT `id_joueur`,joueur.nom,`prenom`,`score_saison`
+FROM joueur
+INNER JOIN equipe e ON e.id_equipe = joueur.id_equipe
+WHERE e.id_equipe = 2
+ORDER BY score_saison DESC;
