@@ -4,11 +4,11 @@ try {
 } catch (PDOException $exception) {
     die('Connexion à la base impossible : ' . $exception->getMessage());
 }
-$joueurs = $pdo->query('SELECT * FROM joueur')->fetchAll();
+$equipes = $pdo->query('SELECT * FROM equipe')->fetchAll();
 $lignesTableau = '';
 
-foreach ($joueurs as $joueur) {
-    $lignesTableau .= '<tr><td>' . htmlspecialchars($joueur['pseudo']) . '</td><td>' . htmlspecialchars($joueur['poste']) . '</td><td>' . $joueur['score_saison'] . '</td></tr>';
+foreach ($equipes as $equipe) {
+    $lignesTableau .= '<tr><td>' . htmlspecialchars($equipe['nom']) . '</td><td>' . htmlspecialchars($equipe['pays']) . '</td><td>' . $equipe['annee_creation'] . '</td></tr>';
 }
 ?>
 <!DOCTYPE html>
@@ -16,17 +16,17 @@ foreach ($joueurs as $joueur) {
 
 <head>
     <meta charset="UTF-8">
-    <title>Effectif complet</title>
+    <title>Liste des équipes</title>
 </head>
 
 <body>
-    <h1>Effectif complet de la compétition</h1>
+    <h1>Liste des équipes</h1>
     <table>
         <thead>
             <tr>
-                <th>Pseudo</th>
-                <th>Poste</th>
-                <th>Score</th>
+                <th>Nom</th>
+                <th>Pays</th>
+                <th>Année de création</th>
             </tr>
         </thead>
         <tbody>
