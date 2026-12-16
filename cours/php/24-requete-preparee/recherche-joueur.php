@@ -14,6 +14,13 @@ if (isset($_GET['pseudo']) && !empty($_GET['pseudo'])) {
     $joueurs = $requete->fetchAll();
 }
 
+if (isset($_GET['poste']) && !empty($_GET['poste'])) {
+    $posteSaisi = $_GET['poste'];
+    $requete = $pdo->prepare('SELECT * FROM joueur WHERE poste = :poste');
+    $requete->execute(['poste' => $posteSaisi]);
+    $joueurs = $requete->fetchAll();
+}
+
 $lignesTableau = '';
 
 foreach ($joueurs as $joueur) {
@@ -34,6 +41,11 @@ foreach ($joueurs as $joueur) {
     <form method="get" action="recherche-joueur.php">
         <label for="pseudo">Pseudo :</label>
         <input type="text" id="pseudo" name="pseudo">
+        <button type="submit">Rechercher</button>
+    </form>
+    <form method="get" action="recherche-joueur.php">
+        <label for="poste">Poste :</label>
+        <input type="text" id="poste" name="poste">
         <button type="submit">Rechercher</button>
     </form>
     <table>
