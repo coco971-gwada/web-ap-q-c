@@ -39,7 +39,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 'id_equipe' => $idEquipe,
             ]);
 
-            header('Location: liste-joueurs.php');
+            header('Location: liste-joueurs.php?ajout=ok');
             exit;
         } catch (PDOException $exception) {
             $messageErreur = 'Ce pseudo est déjà utilisé par un autre joueur.';
@@ -80,8 +80,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             <option value="">— Choisir une équipe —</option>
             <?php echo $optionsEquipes; ?>
         </select>
-        <button type="submit">Ajouter</button>
+        <button type='submit' onclick="window.alert('Le joueur a été ajouté avec succès.')">Ajouter</button>
+
     </form>
+
 </body>
 
 </html>
